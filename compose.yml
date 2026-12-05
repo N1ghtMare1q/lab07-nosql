@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo:8.0
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping:1}).ok"]
+      interval: 3s
+      timeout: 5s
+      retries: 15
+  blog:
+    build: .
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:3007:3000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+volumes:
+  mongo_data:

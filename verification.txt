@@ -1,0 +1,7 @@
+Statistics {"users":20,"categories":10,"posts":50,"total":200,"avg":4,"approved":100,"views":3477}
+Schema validation: 3 rejected invalid documents, 5 application indexes
+Pagination: 50 posts, 7 pages, distinct results; tag matches: 5; text and combined search passed
+Publication: author 201, reader 403; views: 1 -> 2
+Reaction: repeated like stayed at 1; switching yielded 0 likes and 1 dislike
+Moderation: pending hidden, approved visible, rejected hidden; unauthorized actions rejected
+All integration checks passed.

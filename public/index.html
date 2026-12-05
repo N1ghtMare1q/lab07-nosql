@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Блог практики</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" type="module"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="wrap header-layout">
+            <a class="brand" href="/">Блог практики<span aria-hidden="true">.</span></a>
+            <nav aria-label="Основні розділи">
+                <button data-view="feed" aria-current="page">Публікації</button>
+                <button data-view="stats">Статистика</button>
+                <button data-view="moderation" hidden>Модерація</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="page-header">
+            <div>
+                <h1 id="view-title">Публікації</h1>
+                <p id="view-description">Пошук і добірки за темами веброзробки та баз даних.</p>
+            </div>
+            <div class="session">
+                <label for="actor">Демо-користувач</label>
+                <select id="actor" aria-describedby="role-hint"></select>
+                <small id="role-hint"></small>
+            </div>
+        </section>
+        <p id="notice" class="notice" role="status" hidden></p>
+
+        <section id="feed">
+            <form id="filters" class="panel filters">
+                <label>Пошук за текстом<input name="q" type="search" placeholder="Наприклад, MongoDB" maxlength="120"></label>
+                <label>Категорія<select name="category"><option value="">Усі категорії</option></select></label>
+                <label>Усі вказані теги<input name="tags" placeholder="веб, практика" maxlength="280"></label>
+                <button type="submit" class="primary">Застосувати</button>
+                <button type="reset" class="secondary">Скинути</button>
+            </form>
+            <div class="list-toolbar">
+                <p id="result-count" aria-live="polite">Завантаження…</p>
+                <button class="primary" data-view="compose" hidden>Новий допис</button>
+            </div>
+            <div id="posts" class="posts"></div>
+            <div class="pagination" aria-label="Пагінація">
+                <button id="prev" class="secondary" type="button">Назад</button>
+                <span id="page-label"></span>
+                <button id="next" class="secondary" type="button">Далі</button>
+            </div>
+        </section>
+
+        <section id="compose" hidden>
+            <form id="publish-form" class="panel editor">
+                <label>Заголовок<input name="title" maxlength="150" required></label>
+                <label>Категорія<select name="categoryId" required><option value="">Оберіть категорію</option></select></label>
+                <label>Теги через кому<input name="tags" maxlength="280" placeholder="mongodb, практика"></label>
+                <label>Текст допису<textarea name="content" rows="9" maxlength="8000" required></textarea></label>
+                <div class="actions">
+                    <button type="submit" class="primary">Опублікувати</button>
+                    <button type="button" class="secondary" data-view="feed">До публікацій</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="stats" hidden>
+            <div id="stat-totals" class="stat-totals"></div>
+            <div class="stat-tables">
+                <section class="panel"><h2>Топ 10 авторів</h2><div id="top-authors"></div></section>
+                <section class="panel"><h2>Публікації за категоріями</h2><div id="top-categories"></div></section>
+            </div>
+        </section>
+
+        <section id="moderation" hidden>
+            <label class="status-filter">Статус
+                <select id="status-filter">
+                    <option value="pending">Очікують перевірки</option>
+                    <option value="approved">Схвалено</option>
+                    <option value="rejected">Відхилено</option>
+                </select>
+            </label>
+            <div id="moderation-list" class="moderation-list"></div>
+        </section>
+    </main>
+
+    <dialog id="post-dialog" aria-labelledby="detail-title">
+        <div class="dialog-body">
+            <div class="dialog-toolbar">
+                <span id="detail-category" class="category"></span>
+                <form method="dialog"><button class="secondary">Закрити</button></form>
+            </div>
+            <article id="detail"></article>
+        </div>
+    </dialog>
+
+    <template id="post-card">
+        <article class="card">
+            <p class="category"></p>
+            <h2><button type="button" class="title-button"></button></h2>
+            <p class="post-meta"></p>
+            <p class="excerpt"></p>
+            <div class="tags"></div>
+            <p class="card-stats"></p>
+        </article>
+    </template>
+</body>
+</html>
